@@ -1,0 +1,26 @@
+{
+  "name": "intern-management-system-combined",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "kill-ports": "powershell -NoProfile -Command \"& { foreach ($port in 5000,8080) { $p=(Get-NetTCPConnection -LocalPort $port -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique; if($p){ $p | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue } } } }\"",
+    "predev": "npm run kill-ports",
+    "server": "nodemon",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "start": "node server/src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "nodemon": "^3.1.0"
+  }
+}

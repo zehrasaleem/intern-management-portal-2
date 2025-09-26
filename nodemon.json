@@ -1,0 +1,8 @@
+{
+  "watch": ["server/src", "server/*.js"],
+  "ext": "js,json",
+  "exec": "node server/src/server.js",
+  "ignore": ["client/**", "node_modules/**", ".git/**", ".env", "client/.env"],
+  "signal": "SIGTERM",
+  "delay": "200"
+}
